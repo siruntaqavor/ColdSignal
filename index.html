@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101617">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Cold Signal • Relay Yard</title>
+<link rel="icon" href="/mark.svg">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Cold Signal first-person view"></canvas>
+<div id="shade"></div>
+<header><svg width="31" height="35" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="4"><path d="M3 16v8m7.5-15v22M18 2v36m7.5-29v22M33 16v8"/></svg><div>COLD SIGNAL<small>07 / RELAY YARD</small></div></header>
+<div id="compass"><div id="ticks"></div><b></b><strong></strong></div>
+<button id="settings" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6h4m4 0h12M2 12h12m4 0h4M2 18h6m4 0h10"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg></button>
+<div id="reticle"></div>
+<div id="marker"><i></i><span></span></div>
+<section id="objective"><small>FIELD TASK</small><div>Restore the uplink</div></section>
+<div id="rounds"><small>BOLT ACTION</small><strong id="ammo"></strong></div>
+<aside id="keys"><kbd>WASD</kbd> Move &nbsp; <kbd id="look">Click</kbd> Look &nbsp; <kbd>Esc</kbd> Pause</aside>
+<div id="controls">
+  <div class="pad" id="walk" aria-label="Move"><i></i></div>
+  <div class="pad" id="turn" aria-label="Look"><i></i></div>
+  <button id="fire">Fire</button><button id="aim">Aim</button>
+  <button id="jump" aria-label="Jump">↑</button><button id="duck" aria-label="Crouch or slide">↓</button>
+</div>
+<button id="use" hidden>Connect radio</button>
+<dialog id="panel">
+ <form method="dialog">
+  <small>COLD SIGNAL &nbsp; / &nbsp; 07</small>
+  <h1>Field settings</h1>
+  <label for="quality">Graphics</label>
+  <select id="quality"><option>Low</option><option>Medium</option><option>High</option><option>Ultra</option></select>
+  <label for="sensitivity">Look sensitivity</label>
+  <input id="sensitivity" type="range" min="0.3" max="2" step="0.1">
+  <div class="mobile-settings">
+   <label for="size">Control size</label><input id="size" type="range" min="0.75" max="1.3" step="0.05">
+   <label><input type="checkbox" id="swap"> Swap move and look sides</label>
+   <p>Push the move stick to the edge to sprint. Swipe to look. Tap ↓ to crouch or slide while running. Tap ↑ to jump. Tap Aim to toggle sights. Tap Fire to shoot, then Load when empty.</p>
+  </div>
+  <p class="desktop-help">WASD to move, Shift to sprint, Space to jump. C to crouch or slide while sprinting. Click to capture the mouse, or drag to look. Left click to fire, hold right click to aim, R to reload. E to connect the radio.</p>
+  <button id="resume">Resume</button><button id="reset" type="button">Restart task</button>
+ </form>
+</dialog>
+<div id="load"><small>SECTOR 07</small><h1>Relay Yard</h1><progress value="0" max="30"></progress><p>Loading environment</p><button id="retry" hidden>Retry</button></div>
+<script type="module" src="/src/main.js"></script>
+</body></html>
