@@ -5,7 +5,7 @@ export const radio = { x: 3.1, z: -6.8, y: 1.17 }
 
 export const buildings = [
   { x: -1, z: -15, angle: 0, floors: 3, bays: ['L', 'G', 'P', 'T'] },
-  { x: -14, z: 6, angle: Math.PI / 2, floors: 2, bays: ['D', 'L', 'G', 'T', 'P', 'L'] },
+  { x: -14, z: 6, angle: Math.PI / 2, floors: 4, bays: ['D', 'L', 'G', 'T', 'P', 'L'] },
   { x: 14, z: -6, angle: -Math.PI / 2, floors: 3, bays: ['P', 'T', 'L', 'D', 'G', 'P'] },
 ]
 
@@ -19,10 +19,15 @@ export const fences = [
 // Descriptive IDs refer to independently reusable glTF files.
 export const props = [
   ['covered_car', -4.7, -1, -0.48],
-  ['concrete_road_barrier_02', -3.5, 2.4, -0.21],
+  ['concrete_road_barrier', -2.95, 2.8, -0.38],
+  ['concrete_road_barrier', -1.46, 3.46, -0.44],
+  ['concrete_road_barrier', -0.23, -3.8, 0.13],
+  ['concrete_road_barrier', 1.31, -4.02, 0.17],
+  ['concrete_road_barrier', 5.43, -1.82, -0.6],
+  ['rusted_wheel_rim_01', -1.71, 3.95, -0.62],
   ['concrete_road_barrier_02', -5.25, 2.15, -0.12],
   ['concrete_road_barrier_02', -7.6, 2.7, 0.63],
-  ['old_tyre', -2.76, 2.99, 0.36],
+  ['old_tyre', -3.49, 3.31, 0.36],
   ['old_tyre', -6.65, 2.5, 1.8],
   ['barrel_03', -6.1, 3, 0.5],
   ['barrel_03', -5.32, 3.09, 0.32],

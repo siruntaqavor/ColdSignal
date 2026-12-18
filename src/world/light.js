@@ -28,11 +28,11 @@ export async function lighting(scene, progress) {
   env.flipY = sky.flipY
   env.needsUpdate = true
   scene.environment = env
-  scene.backgroundIntensity = 0.79
-  scene.environmentIntensity = 0.97
-  scene.fog = new T.FogExp2(0x9eafb5, 0.022)
-  const sun = new T.DirectionalLight(0xffdb9f, 3.25)
-  sun.position.set(-28, 21, 19)
+  scene.backgroundIntensity = 1.34
+  scene.environmentIntensity = 0.91
+  scene.fog = new T.FogExp2(0x969ba6, 0.025)
+  const sun = new T.DirectionalLight(0xffcf9f, 5.6)
+  sun.position.set(-23, 23, -19)
   const azimuth = Math.atan2(sun.position.z, sun.position.x)
   scene.environmentRotation.y = scene.backgroundRotation.y = 0.626 - azimuth
   sun.castShadow = true

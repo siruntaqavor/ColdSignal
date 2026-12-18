@@ -3,3 +3,6 @@ dist/
 .DS_Store
 .env*
 __pycache__/
+
+# Keep authoring-only character inputs out of the public repository.
+private-assets/

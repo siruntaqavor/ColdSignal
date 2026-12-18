@@ -1,4 +1,6 @@
 import './style.css'
+import { readSurfaces } from './world/surfaces.js'
+import { atmosphere, turbulence } from './world/atmosphere.js'
 import { equip } from './rifle.js'
 import * as T from 'three'
 import { lighting } from './world/light.js'
@@ -17,7 +19,7 @@ const presets = {
 }
 async function run() {
   const bar = document.querySelector('progress')
-  bar.max = modelIds.length + 10
+  bar.max = modelIds.length + 14
   const progress = () => {
     if (++bar.value === bar.max)
       document.querySelector('#load p').textContent = 'Preparing first frame'
@@ -55,15 +57,19 @@ async function run() {
     [700, 900].map((w) => document.fonts.load(w + ' 50px "Barlow Condensed"')),
   )
   const pack = matchMedia('(pointer:coarse)').matches ? '/assets/mobile/' : '/assets/'
-  const [sun, yard] = await Promise.all([
+  const noise = turbulence()
+  const surfaces = readSurfaces(pack, progress)
+  const [sun, yard, scans] = await Promise.all([
     lighting(scene, progress),
-    makeYard(scene, progress, pack),
+    makeYard(scene, progress, pack, noise, surfaces),
+    surfaces,
     fonts,
   ])
   const [ground, rifle] = await Promise.all([
-    pavement(scene, yard.solids, progress, pack),
-    equip(scene, camera, sun, progress, pack),
+    pavement(scene, yard.solids, progress, pack, yard.dust, scans),
+    equip(scene, camera, sun, progress, pack, noise),
   ])
+  const animateAir = atmosphere(scene, noise)
   const resize = () => {
     const ratio = Math.min(
       devicePixelRatio,
@@ -82,6 +88,8 @@ async function run() {
     if (quality === next) return
     quality = next
     for (const { id, instances, total } of yard.scatter) {
+      if (instances.userData.debris)
+        instances.count = Math.ceil(total * (quality === presets.Low ? 0.48 : 1))
       if (id === 'grass_medium_01') instances.count = Math.ceil(total * quality.grass)
       if (id === 'fir_sapling_medium') instances.visible = quality !== presets.Low
     }
@@ -175,13 +183,24 @@ async function run() {
     get('duck').classList.toggle('active', player.crouched)
   }
   let prev = performance.now()
+  let airTime = 0
+  let lastAir = 0
+  let lastShadow = 0
+  let visualBudget = 0
+  let measuredFrame = 0
   function frame(time) {
-    const dt = Math.min((time - prev) / 1000, 0.09)
+    const elapsed = Math.max(0, time - prev)
+    const dt = Math.min(elapsed / 1000, 0.09)
+    // Under load, give movement priority over redrawing a stationary view.
+    if (elapsed > 0) measuredFrame = Math.max(measuredFrame * 0.98, elapsed)
     prev = time
     const input = readInput()
     if (!input.paused) {
       look(input.yaw * dt * 840, input.pitch * dt * 675)
       advance(player, input, yard.solids, dt)
+      airTime += dt
+      visualBudget = quality === presets.Low ? 100 : 50
+      if (measuredFrame < 80 && time - lastAir > visualBudget && !document.hidden) dirty = true
       if (rifle.step(dt, input, player, reachable() && !complete)) dirty = true
     }
     const y = player.height + player.airborne
@@ -198,7 +217,14 @@ async function run() {
       camera.position.set(player.x, y, player.z)
       camera.rotation.set(player.pitch, player.yaw, 0, 'YXZ')
       camera.updateMatrixWorld()
-      ground.prepare(renderer, camera, quality.reflection)
+      animateAir(airTime)
+      yard.wind.update(airTime)
+      if (quality.reflection && measuredFrame < 42 && time - lastShadow > 370) {
+        sun.shadow.needsUpdate = true
+        lastShadow = time
+      }
+      lastAir = time
+      ground.prepare(renderer, camera, quality.reflection, player, airTime, measuredFrame < 42)
       renderer.render(scene, camera)
       const count = renderer.info.render.triangles
       rifle.render(renderer)
